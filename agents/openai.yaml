@@ -1,0 +1,14 @@
+interface:
+  display_name: 中英翻译与逐句评估
+  short_description: 隔离参考译文完成盲译，逐句分析差异，并根据真实案例持续修订翻译规则
+  default_prompt: 使用 $translate-compare-evolve 识别中文、独立盲译并逐句评估参考英文；结合本次证据更新翻译规则。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
+
