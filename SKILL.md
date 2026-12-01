@@ -1,11 +1,11 @@
 ---
 name: editorial-zh-en-translation
-description: 外刊风格中译英与逐句评估：先保真初译、再以母语编辑视角去 AI 腔改写、最后回核事实；含五体裁写法、黄金对照样本、盲译隔离与句级评估。用于用户要求中译英、给英文初稿去翻译腔、解释文化负载词、比较参考译文，或迭代本翻译 skill 时。
+description: 外刊风格中译英与逐句评估：保真初译 → 母语编辑去 AI 腔 → 事实回核；含五体裁、6 种导语与 5 种结尾、中式句法重构、文化术语库、15 组黄金对照、盲译隔离与句级评估。用于中译英、给英文初稿去翻译腔、解释文化负载词、比较参考译文，或迭代本翻译 skill。
 ---
 
 # 外刊风格中译英与逐句评估
 
-当前版本：2.0.0（2026-12-01）。2.0.0 把中译英主流程改为“保真初译 → 母语编辑 → 回核”三阶段，新增[外刊写法手册](references/editorial-playbook.md)与[黄金对照样本](references/golden-exemplars.md)；盲译隔离、逐句评估与语料证据规则不变。此次调整的证据范围与限制见[迭代证据](references/iteration-evidence.md)。
+当前版本：3.0.0（2026-12-01）。3.0.0 依据 50 篇语料补齐导语/结尾图谱、中式句法重构、文化术语库，并把黄金对照扩到 15 组；2.0.0 确立的“保真初译 → 母语编辑 → 回核”主流程不变，盲译隔离、逐句评估与评分口径不变。
 
 ## 选择任务流程
 
@@ -51,16 +51,19 @@ description: 外刊风格中译英与逐句评估：先保真初译、再以母�
 
 ### Stage 2 母语编辑改写（编辑帽）
 
-暂时忘掉中文句序，把 Stage 1 的英文当成一份需要编辑的字面稿，按[外刊写法手册](references/editorial-playbook.md)定体裁、按[黄金对照样本](references/golden-exemplars.md)迁移结构判断（只搬方法，不搬词句）：
+暂时忘掉中文句序，把 Stage 1 的英文当成一份需要编辑的字面稿，同时调用四份参考：[外刊写法手册](references/editorial-playbook.md)定体裁与导语/结尾，[中式句法重构](references/syntax-and-idioms.md)处理长修饰链、无主句与四字格，[文化术语库](references/cultural-glossary.md)统一专名与首现解释，[黄金对照样本](references/golden-exemplars.md)迁移结构判断（只搬方法，不搬词句）：
 
 - **定体裁，逐段换挡**：人物特写、事件新闻、文化解释、第一人称、评论各有声音；一篇可跨体裁，按段落功能切换。
+- **选导语、想结尾**：开篇在场景切入、倒金字塔、地理框架、动作进行时、自白钩子、对照命题中取一种；结尾在引语抬升、代际延续、个人短句、警示、视角提升中取一种。中文没有相应材料就按平实写法收，不为套模板补场景或引语。
+- **重构中式句法**：拆开 `位于……的……` 一类长修饰链，给流水句补出真实主语，四字格按实义译而不堆形容词，工序保持触发—动作—工具—结果的顺序。
 - **前置框架，主句留给动作**：把时间、地点、海拔、历史压成前置短语或从句（`About 800 meters above sea level…`、`Steeped in history…`），核心动作放在主句。
 - **背景降为同位语**：头衔、年龄、地理塞进紧凑同位语（`Yang Wenzong, 57, deputy director of…`）；修饰链过长就拆成两句。
 - **长引语中间拆归属**：`"First part," Wei says. "Second part."`，第二次提及只用姓（`Wei`、`Fang`、`Dong`）。
 - **段落短、句长有变化**：通常 1–3 句一段；短句承担转折、反应或笑点，不靠堆从句制造“文学感”。
 - **清套语**：把 `is a testament to`、`embodies`、`showcases`、`serves as`、`offers a glimpse into`、`rich tapestry`、`profound`、`Moreover/Furthermore` 换成具体动词与自然衔接。
-- **文化词按比例**：有通行英文名就直接用（`the Forbidden City`、`Peking duck`、`the Hakka`）；用拼音时首现给最短功能解释（`zongzi, or sticky rice dumplings`、`tulou, or earthen buildings`），后文用小写拼音；只有读音或字义本身支撑论述时才搭桥（`jie` 与气节）。
-- **体例统一**：美式拼写、行政通名小写、朝代括注、1–9 拼写与 10 以上用数字、归属时态按事件性质定，详见手册第 3 节。
+- **文化词按比例**：先查[术语库](references/cultural-glossary.md)；有通行英文名就直接用（`the Forbidden City`、`Peking duck`、`the Hakka`），用拼音时首现给最短功能解释（`zongzi, or sticky rice dumplings`、`tulou, or earthen buildings`），后文用小写拼音；只有读音或字义本身支撑论述时才搭桥（`jie` 与气节）。
+- **衔接靠信息关系**：用时间转折（`Back in the 19th century, however…`）、范围扩展（`Beyond…`）、结果反响（`Encouraged by this reception…`）、关键词回指或问答钩子，不用 `Moreover/Furthermore` 制造“英文感”。
+- **体例统一**：美式拼写、行政通名小写、朝代括注、1–9 拼写与 10 以上用数字、归属时态按事件性质定，详见[手册第 6 节](references/editorial-playbook.md)。
 
 ### Stage 3 回核与交付
 

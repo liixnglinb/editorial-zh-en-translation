@@ -1,6 +1,6 @@
 interface:
   display_name: 外刊风格中译英
-  short_description: 先保真初译，再以母语编辑视角去 AI 腔改写，最后回核事实；附五体裁手册与 10 组黄金对照样本
+  short_description: 先保真初译，再以母语编辑视角去 AI 腔改写，最后回核事实；附导语/结尾图谱、中式句法重构、文化术语库与 15 组黄金对照
   default_prompt: 用 $editorial-zh-en-translation 把下面这段中文译成《China Daily》风格英文，只给最终译文：<粘贴中文>
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg

@@ -3,10 +3,11 @@
 **外刊风格中译英 Skill** · 保真初译 → 母语编辑去 AI 腔 → 事实回核
 
 <p>
-  <img src="https://img.shields.io/badge/version-2.0.0-blue" alt="version">
+  <img src="https://img.shields.io/badge/version-3.0.0-blue" alt="version">
   <img src="https://img.shields.io/badge/skill-Claude%20Code%20%7C%20Codex%20%7C%20Cursor-8A2BFF" alt="skill">
   <img src="https://img.shields.io/badge/lang-中文%20%7C%20English-ff69b4" alt="lang">
   <img src="https://img.shields.io/badge/style-China%20Daily%20features-2ea44f" alt="style">
+  <img src="https://img.shields.io/badge/exemplars-15%20groups-yellow" alt="exemplars">
 </p>
 
 把中文译成读起来像英文母语编辑写的报道，而不是"语法正确但一眼是 AI"的英文。适用于文化专题、人物特写、非遗与工艺、美食旅行、文化新闻与第一人称随笔，也用于给既有英文初稿去翻译腔。
@@ -44,8 +45,15 @@ Claude Code、Codex、Cursor 等支持 `SKILL.md` 的 Agent 会自动识别；�
 ## 🔁 三阶段工作流
 
 1. **保真初译（译者帽）**：锁定人物角色、范围否定、数字日期、归属与确定性，记录中文疑点。
-2. **母语编辑改写（编辑帽）**：脱离中文句序，前置场景框架、背景降为同位语、长引语中间拆归属、清套语、统一外刊体例。
+2. **母语编辑改写（编辑帽）**：脱离中文句序，选导语与结尾、拆中式长修饰链、给流水句补主语、四字格按实义译、清套语、统一外刊体例。
 3. **回核与交付（审校帽）**：对中文核事实，脱离中文读英文，只在有真歧义时加译者说明。
+
+## 🧱 四张操作图谱
+
+- **六种导语**：场景切入、倒金字塔、地理框架、动作进行时、自白钩子、对照命题
+- **五种结尾**：引语抬升、代际延续、个人短句、警示与代价、视角提升
+- **六类句法重构**：长修饰链、无主句与流水句、四字格、工序链、让步与双重动机、倍数与精确值
+- **术语与体例**：UNESCO 名录、朝代写法、拼音首现解释 20 余条、数字与归属时态
 
 ## 🖼 改写示例
 
@@ -59,7 +67,7 @@ Claude Code、Codex、Cursor 等支持 `SKILL.md` 的 Agent 会自动识别；�
 
 > About 800 meters above sea level and next to the picturesque Taiping Lake, Houkeng village in Huangshan, a region in the south of Anhui province, seems to be blessed by nature and an ideal place to create an aromatic brew in typical Chinese style.
 
-另附 10 组同款三栏对照，见 [`references/golden-exemplars.md`](references/golden-exemplars.md)。
+另附 14 组同款三栏对照（场景开场、新闻导语、人物弧线、感官映射、问答钩子等），见 [`references/golden-exemplars.md`](references/golden-exemplars.md)。
 
 ## 🧭 五体裁
 
@@ -76,8 +84,10 @@ editorial-zh-en-translation/
 ├── SKILL.md                        # 三阶段工作流、任务分流与输出规范
 ├── README.md
 └── references/
-    ├── editorial-playbook.md       # 五体裁、去 AI 腔替换表、外刊体例、双轮自查
-    ├── golden-exemplars.md         # 10 组「中文 → AI 直译 → 外刊英文」对照
+    ├── editorial-playbook.md       # 五体裁、6 导语、5 结尾、段落衔接、去 AI 腔表、体例、双轮自查
+    ├── syntax-and-idioms.md        # 中式句法重构：长修饰链、流水句、四字格、工序链、倍数
+    ├── cultural-glossary.md        # UNESCO 名录、朝代写法、20+ 文化词首现解释
+    ├── golden-exemplars.md         # 15 组「中文 → AI 直译 → 外刊英文」对照
     ├── editorial-style.md          # 50 篇文化语料归纳的句法与衔接写法
     ├── corpus-rules.md             # 50 篇语料的逐条综合规则
     ├── evaluation.md               # 逐句评估的字段与分类门槛
