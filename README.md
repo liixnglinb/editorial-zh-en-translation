@@ -1,7 +1,102 @@
-# 中英翻译与逐句评估 Skill
+# ✍️ Editorial Zh-En Translation
 
-这个 Skill 用于中文到英文的翻译、参考译文逐句对照、去 AI 翻译腔与外刊体例统一，以及基于证据的规则迭代。它强调忠实保留原文含义，并区分语义错误、合理异译和来源差异。
+**外刊风格中译英 Skill** · 保真初译 → 母语编辑去 AI 腔 → 事实回核
 
-将本目录放入支持 `SKILL.md` 的技能目录即可使用。需要独立盲译时，只向译者提供当前中文和不含答案的抽象规则；参考英文及对照材料由评估者保管。
+<p>
+  <img src="https://img.shields.io/badge/version-2.0.0-blue" alt="version">
+  <img src="https://img.shields.io/badge/skill-Claude%20Code%20%7C%20Codex%20%7C%20Cursor-8A2BFF" alt="skill">
+  <img src="https://img.shields.io/badge/lang-中文%20%7C%20English-ff69b4" alt="lang">
+  <img src="https://img.shields.io/badge/style-China%20Daily%20features-2ea44f" alt="style">
+</p>
 
-当前为 1.3.0 迭代版：在 1.2.1 的逐篇对照与评分审计规则之上，补入去 AI 腔替换表、结构升级对照和外刊体例/双轮自查清单（`references/anti-ai-and-craft.md`、`references/house-style-and-qa.md`），并接入“参考风格中译英”流程。完整的可比句级评分和独立泛化验证仍未完成。词面相似度不能代替语义准确性，也不保证达到特定百分比。参考资料含短例，应结合来源和使用权限审慎分享。
+把中文译成读起来像英文母语编辑写的报道，而不是"语法正确但一眼是 AI"的英文。适用于文化专题、人物特写、非遗与工艺、美食旅行、文化新闻与第一人称随笔，也用于给既有英文初稿去翻译腔。
+
+## ⚡ 一句话调用
+
+把这句话和中文一起发给任意支持 Skill 的 Agent：
+
+```text
+用 editorial-zh-en-translation 技能，把下面这段中文译成《China Daily》风格英文，只给最终译文：<粘贴中文>
+```
+
+给英文初稿去翻译腔：
+
+```text
+用 editorial-zh-en-translation 技能，给下面这段英文去翻译腔并润色成外刊写法，附改动表：<粘贴英文>
+```
+
+## 📦 安装
+
+```bash
+git clone https://github.com/liixnglinb/editorial-zh-en-translation.git ~/.claude/skills/editorial-zh-en-translation
+```
+
+Claude Code、Codex、Cursor 等支持 `SKILL.md` 的 Agent 会自动识别；也可把目录整体放进你的 `skills/` 文件夹。没有 Skill 机制时，直接复制 [`SKILL.md`](SKILL.md) 作为系统提示词。
+
+## ✨ 它解决三个问题
+
+| 常见毛病 | 本 Skill 的处理 |
+| --- | --- |
+| **翻译腔**：`is a testament to`、`embodies`、`showcases`、`rich tapestry` 堆满全文 | 套语替换表 + 具体动作动词，删掉没有信息量的评价 |
+| **体裁错位**：申遗新闻写成散文，第一人称随笔写成学术腔 | 五体裁分流，按段落功能换挡，不是整篇一个腔调 |
+| **事实漂移**：润色时悄悄改掉范围、否定、数字、归属 | 先锁命题再改写，交付前对中文逐项回核 |
+
+## 🔁 三阶段工作流
+
+1. **保真初译（译者帽）**：锁定人物角色、范围否定、数字日期、归属与确定性，记录中文疑点。
+2. **母语编辑改写（编辑帽）**：脱离中文句序，前置场景框架、背景降为同位语、长引语中间拆归属、清套语、统一外刊体例。
+3. **回核与交付（审校帽）**：对中文核事实，脱离中文读英文，只在有真歧义时加译者说明。
+
+## 🖼 改写示例
+
+> **中文**：位于安徽省南部黄山市的猴坑村海拔约 800 米，紧邻风景如画的太平湖，此地似乎受到了大自然的眷顾，是制作典型中式芳香茶饮的理想之地。
+
+**AI 直译**
+
+> Houkeng Village, which is located in Huangshan City in southern Anhui Province, has an elevation of about 800 meters and is adjacent to the picturesque Taiping Lake. It seems to be blessed by nature and is an ideal place for making typical Chinese aromatic tea.
+
+**外刊英文**
+
+> About 800 meters above sea level and next to the picturesque Taiping Lake, Houkeng village in Huangshan, a region in the south of Anhui province, seems to be blessed by nature and an ideal place to create an aromatic brew in typical Chinese style.
+
+另附 10 组同款三栏对照，见 [`references/golden-exemplars.md`](references/golden-exemplars.md)。
+
+## 🧭 五体裁
+
+- **人物与工艺特写**：场景开场、经历弧线、现在时归属、动作承担敬意
+- **事件型文化新闻**：倒金字塔、官方名称精确、过去时 `said`、数据口径不变
+- **文化美食旅行解释**：地理锚点、拼音首现给最短解释、类比先同后异、感官按部位映射
+- **第一人称随笔与幽默**：`I/my`、口语缩写、铺垫—揭晓顺序、短句落点
+- **评论与文学**：双视角张力、问答钩子、引文意象优先于押韵
+
+## 📂 目录结构
+
+```text
+editorial-zh-en-translation/
+├── SKILL.md                        # 三阶段工作流、任务分流与输出规范
+├── README.md
+└── references/
+    ├── editorial-playbook.md       # 五体裁、去 AI 腔替换表、外刊体例、双轮自查
+    ├── golden-exemplars.md         # 10 组「中文 → AI 直译 → 外刊英文」对照
+    ├── editorial-style.md          # 50 篇文化语料归纳的句法与衔接写法
+    ├── corpus-rules.md             # 50 篇语料的逐条综合规则
+    ├── evaluation.md               # 逐句评估的字段与分类门槛
+    ├── corpus-protocol.md          # 多篇双语材料的隔离与冻结协议
+    ├── cases.md                    # 课堂练习与技巧适用边界
+    └── iteration-evidence.md       # 版本迭代的证据与限制
+```
+
+## 🧪 评估与盲译
+
+除翻译外，本 Skill 还带一套评估流程：独立上下文盲译、中英按意思对齐、逐句分类（合理异译 / 值得商榷 / 明确遗漏 / 含义改变）、词面相似度与语义准确率严格区分。50 篇语料回测只用于规则归纳，不代表未见文本的准确率，也不承诺达到任何百分比目标。
+
+## ⚠️ 边界
+
+- 不补中文没有的雾气、鸟鸣、香气、年份、引语或评价。
+- 中文平实就保持平实，不把"从事"升格成 `devoted his entire life`。
+- 技术说明、法律条款、商务邮件按本领域标准英语处理，不套杂志特写腔。
+- 参考材料自身的错词与病句不照抄。
+
+## 📄 说明
+
+个人翻译工作流的沉淀，规则来自 50 篇双语文化报道的逐篇对照与审计。欢迎提 issue 交流译例。
