@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Editorial Zh-En Translation">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b2440"/>
+      <stop offset="1" stop-color="#0d1220"/>
+    </linearGradient>
+    <linearGradient id="nib" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5f7ff"/>
+      <stop offset="1" stop-color="#b9c4e6"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g fill="none" stroke="#4d5f96" stroke-width="14" stroke-linecap="round">
+    <path d="M120 372h272"/>
+    <path d="M120 316h188"/>
+    <path d="M120 260h132"/>
+  </g>
+  <g transform="translate(300 108) rotate(18)">
+    <path d="M0 0 C46 20 70 64 70 120 L70 190 C70 212 54 228 32 228 C10 228 -6 212 -6 190 L-6 120 C-6 64 18 20 0 0 Z" fill="url(#nib)"/>
+    <path d="M32 228 L32 292" stroke="#f5f7ff" stroke-width="14" stroke-linecap="round"/>
+    <path d="M32 292 L32 316" stroke="#8ea0d6" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="32" cy="140" r="16" fill="#1b2440"/>
+  </g>
+</svg>

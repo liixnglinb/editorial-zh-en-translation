@@ -1,7 +1,7 @@
 interface:
-  display_name: 中英翻译与逐句评估
-  short_description: 隔离参考译文完成盲译，逐句分析差异，并根据真实案例持续修订翻译规则
-  default_prompt: 使用 $translate-compare-evolve 识别中文、独立盲译并逐句评估参考英文；结合本次证据更新翻译规则。
+  display_name: 外刊风格中译英
+  short_description: 先保真初译，再以母语编辑视角去 AI 腔改写，最后回核事实；附五体裁手册与 10 组黄金对照样本
+  default_prompt: 用 $editorial-zh-en-translation 把下面这段中文译成《China Daily》风格英文，只给最终译文：<粘贴中文>
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:
@@ -11,4 +11,3 @@ policy:
   - api
   - atlas
   allow_implicit_invocation: true
-
